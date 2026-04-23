@@ -1,0 +1,68 @@
+student@netlab-2023-5:~$ ifconfig
+enp0s31f6: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 192.168.1.40  netmask 255.255.255.0  broadcast 0.0.0.0
+        inet6 fe80::ce96:e5ff:fe35:23be  prefixlen 64  scopeid 0x20<link>
+        ether cc:96:e5:35:23:be  txqueuelen 1000  (Ethernet)
+        RX packets 56627  bytes 80291163 (80.2 MB)
+        RX errors 0  dropped 209  overruns 0  frame 0
+        TX packets 8792  bytes 952974 (952.9 KB)
+        TX errors 0  dropped 0 overruns 0  carrier 133  collisions 0
+        device interrupt 19  memory 0x74000000-74020000
+
+lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
+        inet 127.0.0.1  netmask 255.0.0.0
+        inet6 ::1  prefixlen 128  scopeid 0x10<host>
+        loop  txqueuelen 1000  (Local Loopback)
+        RX packets 7430  bytes 631544 (631.5 KB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 7430  bytes 631544 (631.5 KB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+virbr0: flags=4099<UP,BROADCAST,MULTICAST>  mtu 1500
+        inet 192.168.122.1  netmask 255.255.255.0  broadcast 192.168.122.255
+        ether 52:54:00:96:6a:7b  txqueuelen 1000  (Ethernet)
+        RX packets 0  bytes 0 (0.0 B)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 0  bytes 0 (0.0 B)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+
+
+student@netlab-2023-5:~$ ping 192.168.1.10
+PING 192.168.1.10 (192.168.1.10) 56(84) bytes of data.
+64 bytes from 192.168.1.10: icmp_seq=1 ttl=64 time=1.48 ms
+64 bytes from 192.168.1.10: icmp_seq=2 ttl=64 time=1.56 ms
+^C
+--- 192.168.1.10 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 1.477/1.517/1.557/0.040 ms
+student@netlab-2023-5:~$ ping 192.168.1.20
+PING 192.168.1.20 (192.168.1.20) 56(84) bytes of data.
+64 bytes from 192.168.1.20: icmp_seq=1 ttl=64 time=1.72 ms
+64 bytes from 192.168.1.20: icmp_seq=2 ttl=64 time=1.55 ms
+^C
+--- 192.168.1.20 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 1.554/1.634/1.715/0.080 ms
+student@netlab-2023-5:~$ ping 192.168.1.30
+PING 192.168.1.30 (192.168.1.30) 56(84) bytes of data.
+64 bytes from 192.168.1.30: icmp_seq=1 ttl=64 time=1.08 ms
+64 bytes from 192.168.1.30: icmp_seq=2 ttl=64 time=1.18 ms
+^C
+--- 192.168.1.30 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 1.075/1.126/1.178/0.051 ms
+
+
+student@netlab-2023-5:~$ arp
+Address                  HWtype  HWaddress           Flags Mask            Iface
+192.168.1.20             ether   cc:96:e5:35:37:cf   C                     enp0s31f6
+192.168.1.1              ether   cc:96:e5:35:48:a4   C                     enp0s31f6
+192.168.1.10             ether   cc:96:e5:35:48:a4   C                     enp0s31f6
+192.168.1.30             ether   cc:96:e5:35:48:a4   C                     enp0s31f6
+
+student@netlab-2023-5:~$ arp
+Address                  HWtype  HWaddress           Flags Mask            Iface
+192.168.1.20             ether   cc:96:e5:35:47:94   C                     enp0s31f6
+192.168.1.30             ether   cc:96:e5:35:48:a4   C                     enp0s31f6
+192.168.1.10             ether   cc:96:e5:35:48:a4   C                     enp0s31f6
